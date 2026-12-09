@@ -11,6 +11,14 @@ Parameters:
     Type: String
     NoEcho: true
     Description: Checkout.com secret key (sk_sbox_...)
+  PorschePublicKey:
+    Type: String
+    NoEcho: true
+    Description: Porsche sandbox public key (pk_sbox_...) for the US and DE flags
+  PorscheSecretKey:
+    Type: String
+    NoEcho: true
+    Description: Porsche sandbox secret key (sk_sbox_...) for the US and DE flags
   AppBaseUrl:
     Type: String
     Default: https://flow-rm.cko.solutions
@@ -54,6 +62,8 @@ Resources:
         Variables:
           CHECKOUT_PUBLIC_KEY: !Ref CheckoutPublicKey
           CHECKOUT_SECRET_KEY: !Ref CheckoutSecretKey
+          PORSCHE_PUBLIC_KEY: !Ref PorschePublicKey
+          PORSCHE_SECRET_KEY: !Ref PorscheSecretKey
           APP_BASE_URL: !Ref AppBaseUrl
           CORS_ORIGINS: !Ref CorsOrigins
       Events:

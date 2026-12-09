@@ -4,6 +4,9 @@
 window.FlowController = (() => {
   let publicKey = null;
   let paymentSession = null;
+  // Public key of the account that created `paymentSession` (US/DE run on
+  // the Porsche account, the rest on the default one).
+  let sessionPublicKey = null;
   let checkout = null;
   let flowComponent = null;
   let activeCountry = null;
@@ -118,7 +121,9 @@ window.FlowController = (() => {
       throw new Error(message);
     }
 
-    return payload;
+    // The server adds the matching public key; Flow gets the session alone.
+    const { public_key: key, ...session } = payload;
+    return { session, publicKey: key };
   }
 
   function unmountFlow() {
@@ -286,7 +291,7 @@ window.FlowController = (() => {
   }
 
   async function mountFlow(options, session) {
-    const key = await loadPublicKey();
+    const key = sessionPublicKey || (await loadPublicKey());
     lastMountOptions = options;
 
     const {
@@ -359,10 +364,20 @@ window.FlowController = (() => {
     showCustomPayButton(showPayButton === false);
   }
 
+  /**
+   * Every slide shows Flow in the Porsche look; the country still drives
+   * locale and payment methods.
+   */
   function countryMountOptions(country) {
+    const brand = window.BrandConfig?.getDefault();
     return {
       code: country?.code || "country",
       locale: country?.flowOptions?.locale || "en-US",
+      appearance: brand?.appearance,
+      componentOptions: mergeComponentOptions(
+        brand?.flowOptions?.componentOptions,
+        country?.flowOptions?.componentOptions,
+      ),
       flowOptions: country?.flowOptions || {},
     };
   }
@@ -411,11 +426,13 @@ window.FlowController = (() => {
     setLoading(true);
     try {
       unmountFlow();
-      paymentSession = await createPaymentSession(
+      const created = await createPaymentSession(
         country.sessionKey,
         country.sessionVariant,
         country.sessionJourney,
       );
+      paymentSession = created.session;
+      sessionPublicKey = created.publicKey || null;
       // Publish the active country before mounting: anything queued behind us
       // reads it to decide what to remount, and must not see the old one.
       activeCountry = country;

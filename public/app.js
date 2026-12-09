@@ -397,16 +397,14 @@ function iconStyle(icon) {
 }
 
 /**
- * Some brands (`scene`, e.g. Porsche) take over the whole preview panel with
- * their own website chrome. Only while the brand slide is open.
+ * The Porsche scene (porsche.com chrome + slideshow) takes over the preview
+ * panel on every slide.
  */
 function updateBrandScene() {
   const stage = document.getElementById("stage");
   if (!stage) return;
 
-  const scene = SECTIONS[activeSection]?.brandThemes
-    ? activeMerchantBrand?.scene
-    : null;
+  const scene = (activeMerchantBrand || BrandConfig.getDefault())?.scene;
 
   if (scene) stage.dataset.brandScene = scene;
   else delete stage.dataset.brandScene;

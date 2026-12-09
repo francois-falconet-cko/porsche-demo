@@ -57,23 +57,27 @@ template {
   display: none;
 }
 
-/* Brand tokens — Checkout.com dark demo */
+/* Brand tokens — Porsche Design System (dark theme) */
 :root {
-  --bg: #000000;
-  --bg-acc: #141414;
-  --bg-acc-open: #1a1a1a;
-  --bg-slate: #1e1e1e;
-  --text: #ffffff;
-  --text-muted: #d3d3d3;
-  --text-soft: #8f8f8f;
-  --blue: #0b5cff;
-  --blue-soft: #7aa2ff;
-  --border: rgba(255, 255, 255, 0.12);
-  --border-strong: rgba(255, 255, 255, 0.85);
-  --success: #1db954;
+  --bg: #0e0e12;
+  --bg-acc: #16171a;
+  --bg-acc-open: #212225;
+  --bg-slate: #212225;
+  --text: #fbfcff;
+  --text-muted: #c9cacb;
+  --text-soft: #88898c;
+  /* Porsche CTAs are contrast-high white with dark ink, not a hue. The
+     --blue name is kept so every existing selector picks it up. */
+  --blue: #fbfcff;
+  --blue-soft: #88898c;
+  --accent-ink: #010205;
+  --border: rgba(251, 252, 255, 0.12);
+  --border-strong: rgba(251, 252, 255, 0.85);
+  --success: #09d087;
   --radius-pill: 999px;
-  --radius-md: 12px;
-  --font: "Plus Jakarta Sans", "Avenir Next", "Segoe UI", sans-serif;
+  --radius-md: 4px;
+  /* porsche.com uses the licensed "Porsche Next"; Inter is the closest free face */
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   /* Timeline geometry — icon size drives the rail + body indent */
   --rail-size: 3.25rem;
@@ -150,8 +154,35 @@ ul {
 
 .sidebar-top {
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   padding: 0 0.25rem;
+}
+
+/* Co-brand lockup: checkout.com × PORSCHE */
+.cobrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text);
+}
+
+.cobrand-cko {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.cobrand-x {
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
+
+.cobrand-porsche {
+  display: block;
+  height: 0.8rem;
+  width: auto;
 }
 
 .sidebar-toggle {
@@ -231,6 +262,7 @@ ul {
 .lang-btn.is-active {
   background: var(--blue);
   border-color: var(--blue);
+  color: var(--accent-ink);
 }
 
 .lang-flag {
@@ -314,6 +346,7 @@ ul {
 .acc.is-open .acc-icon {
   background: var(--blue);
   border-color: var(--blue);
+  color: var(--accent-ink);
 }
 
 .acc:not(.is-open) .acc-head:hover .acc-icon {
@@ -534,6 +567,7 @@ ul {
 .choice-btn.is-active {
   background: var(--blue);
   border-color: var(--blue);
+  color: var(--accent-ink);
 }
 
 /* ---------- Live Flow customization (Brand it your way) ---------- */
@@ -655,7 +689,7 @@ ul {
   height: 1.15rem;
   border-radius: 50%;
   background: var(--blue);
-  color: #fff;
+  color: var(--accent-ink);
   font-size: 0.65rem;
   font-weight: 700;
   flex-shrink: 0;
@@ -782,6 +816,7 @@ ul {
 .country-btn.is-selected {
   background: var(--blue);
   border-color: var(--blue);
+  color: var(--accent-ink);
 }
 
 .country-btn.is-pending {
@@ -833,6 +868,12 @@ ul {
 .merchant-brand-btn.is-selected {
   background: var(--blue);
   border-color: var(--blue);
+  color: var(--accent-ink);
+}
+
+/* The Porsche wordmark is a white SVG: flip it to ink on the white fill */
+.merchant-brand-btn.is-selected .merchant-brand-word--img img {
+  filter: invert(1);
 }
 
 .merchant-brand-icon {
@@ -951,7 +992,7 @@ ul {
 
 .preview-btn.is-active {
   background: var(--blue);
-  color: #fff;
+  color: var(--accent-ink);
 }
 
 .preview-btn-icon {
@@ -1103,7 +1144,7 @@ ul {
   border-radius: 8px;
   border: 2px dashed var(--blue);
   background: var(--blue);
-  color: #fff;
+  color: var(--accent-ink);
   font-size: 1rem;
   font-weight: 700;
 }
@@ -1238,11 +1279,28 @@ ul {
   z-index: 1;
 }
 
+/* Full-page background: the Porsche slideshow runs behind the whole tool,
+   like the porsche.com hero. The sidebar side is shaded for legibility. */
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #0e0e12;
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+}
+
 .stage[data-brand-scene="porsche"] {
   /* Room for the porsche.com-style header above the preview toggle */
   padding-top: calc(4.75rem + clamp(1rem, 1.6vw, 1.75rem));
-  border-color: #212225;
-  background: #0e0e12;
+  border-color: rgba(251, 252, 255, 0.14);
+  /* See-through: the page slideshow shows behind the preview */
+  background: rgba(14, 14, 18, 0.32);
   overflow: hidden;
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
@@ -1308,8 +1366,16 @@ ul {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(14, 14, 18, 0.8) 0%, rgba(14, 14, 18, 0.2) 50%, rgba(14, 14, 18, 0.55) 100%),
-    linear-gradient(180deg, rgba(14, 14, 18, 0.75) 0%, rgba(14, 14, 18, 0) 40%, rgba(14, 14, 18, 0) 70%, rgba(14, 14, 18, 0.9) 100%);
+    /* Dark under the sidebar (2/5 of the grid), clear over the preview */
+    linear-gradient(90deg, rgba(14, 14, 18, 0.92) 0%, rgba(14, 14, 18, 0.82) 30%, rgba(14, 14, 18, 0.25) 55%, rgba(14, 14, 18, 0.1) 75%, rgba(14, 14, 18, 0.45) 100%),
+    linear-gradient(180deg, rgba(14, 14, 18, 0.55) 0%, rgba(14, 14, 18, 0) 35%, rgba(14, 14, 18, 0) 70%, rgba(14, 14, 18, 0.85) 100%);
+}
+
+/* Narrow screens stack the sidebar over the preview: shade evenly */
+@media (max-width: 1024px) {
+  .porsche-shade {
+    background: rgba(14, 14, 18, 0.7);
+  }
 }
 
 .porsche-header {

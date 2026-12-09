@@ -3,7 +3,7 @@
  *
  * The English copy lives in index.html; every translatable node carries a
  * `data-i18n="key"` attribute (or `data-i18n-title` / `data-i18n-aria` for
- * those attributes). Switching to "fr" swaps in the strings below; switching
+ * those attributes). Switching to "de" swaps in the strings below; switching
  * back to "en" restores whatever was in the markup on load.
  *
  * The language choice is remembered in localStorage so a reload keeps it.
@@ -13,103 +13,104 @@ const I18n = (function () {
   const STORAGE_KEY = "flowDemoLang";
 
   const STRINGS = {
-    fr: {
+    de: {
       /* ---- Boost performance ---- */
-      "boost.title": "Boostez la performance",
+      "boost.title": "Performance steigern",
       "boost.lede":
-        "Augmentez la conversion d'environ 5 % grâce à des moyens de paiement locaux intelligents, adaptés à chaque client. Acceptez les moyens de paiement du monde entier dès le départ. Flow optimise automatiquement selon la devise, l'appareil et bien plus encore.",
+        "Steigern Sie die Conversion um ca. 5 % mit intelligenten, lokalen Zahlungsvoreinstellungen für jeden Kunden. Akzeptieren Sie globale Zahlungsmethoden ab dem ersten Tag. Flow optimiert automatisch nach Währung, Gerät und mehr.",
       "boost.stat1.label":
-        "d'authentifications en moins avec Flow par rapport à l'API",
+        "weniger Authentifizierungsanfragen mit Flow im Vergleich zur API",
       "boost.stat2.label":
-        "d'expirations 3DS en moins avec Flow par rapport à l'API",
-      "boost.comingSoon": "Bientôt disponible",
-      "boost.soon1":
-        "Les marchands peuvent contrôler l'ordre d'affichage des moyens de paiement.",
-      "boost.soon2":
-        "Les acheteurs peuvent scanner leur carte pour saisir leurs informations plus rapidement.",
-      "boost.tryLabel": "Testez différents scénarios de paiement",
+        "weniger abgelaufene 3DS-Prüfungen mit Flow im Vergleich zur API",
+      "boost.tryLabel": "Testen Sie verschiedene Zahlungsszenarien",
       "boost.tryNote":
-        "Essayez le checkout à droite. Changez de moyen de paiement, saisissez différentes informations et validez pour voir comment Flow gère les erreurs et répond en temps réel.",
+        "Probieren Sie den Checkout rechts aus. Wechseln Sie die Zahlungsmethode, geben Sie unterschiedliche Daten ein und senden Sie ab, um zu sehen, wie Flow Fehler behandelt und in Echtzeit reagiert.",
 
       /* ---- Go global ---- */
-      "global.title": "Passez à l'international en quelques clics",
+      "global.title": "Mit wenigen Klicks international",
       "global.lede":
-        "Activez plus de 42 moyens de paiement locaux instantanément, sans écrire une ligne de code — avec une seule intégration.",
+        "Aktivieren Sie sofort über 42 globale alternative Zahlungsmethoden, ohne eine Zeile Code zu schreiben – mit einer einzigen Integration.",
       "global.stat1.label":
-        "Moyens de paiement triés et filtrés automatiquement selon la localisation de l'acheteur, la devise et l'appareil",
+        "Zahlungsmethoden, automatisch sortiert und gefiltert nach Standort des Käufers, Währung und Gerät",
       "global.stat2.label":
-        "Langues pour proposer des moyens de paiement locaux depuis une seule intégration",
-      "global.comingSoon": "Nouveaux moyens de paiement bientôt disponibles",
-      "global.soon2": "Open banking (paiement par virement) • Blik récurrent",
-      "global.exploreLabel": "Découvrez les moyens de paiement locaux",
+        "Sprachen, um lokale Zahlungsmethoden über eine einzige Integration anzubieten",
+      "global.exploreLabel": "Lokale Zahlungsmethoden entdecken",
 
       /* ---- Brand it your way ---- */
-      "brand.title": "Personnalisez à votre image",
+      "brand.title": "Ganz in Ihrem Markenauftritt",
       "brand.lede":
-        "Un checkout qui vous ressemble. Personnalisez les polices, les couleurs, les bordures, les icônes et des dizaines d'autres propriétés pour refléter votre marque.",
-      "brand.stat1.label":
-        "Options de style configurables individuellement pour personnaliser",
-      "brand.comingSoon": "Bientôt disponible",
-      "brand.soon1": "Davantage d'options de personnalisation",
-      "brand.samplesLabel": "Interagissez avec quelques exemples de thèmes",
-      "customize.title": "Personnalisez le checkout en direct",
-      "customize.reset": "Réinitialiser",
-      "customize.orderLabel": "Ordonnez les moyens de paiement",
+        "Ein Checkout, der aussieht und sich anfühlt wie Ihre Marke. Passen Sie Schriften, Farben, Rahmen, Icons und Dutzende weiterer Eigenschaften an Ihre Marke an.",
+      "brand.stat1.label": "Individuell konfigurierbare Stiloptionen",
+      "brand.samplesLabel": "Porsche-Theme",
+      "customize.title": "Checkout live anpassen",
+      "customize.reset": "Zurücksetzen",
+      "customize.orderLabel": "Zahlungsmethoden sortieren",
       "customize.orderHint":
-        "Glissez une ligne — ou utilisez les flèches — pour définir paymentMethodOrder.",
-      "customize.cardholderLabel": "Nom du titulaire",
-      "customize.cardholder.top": "En haut",
-      "customize.cardholder.bottom": "En bas",
-      "customize.cardholder.hidden": "Masqué",
-      "customize.payButtonLabel": "Bouton de paiement",
-      "customize.payButton.show": "Afficher",
-      "customize.payButton.hide": "Masquer",
-      "customize.layoutLabel": "Mode de montage",
-      "customize.layout.default": "Par défaut",
-      "customize.layout.custom": "Divs séparées",
+        "Ziehen Sie eine Zeile – oder nutzen Sie die Pfeile –, um paymentMethodOrder festzulegen.",
+      "customize.cardholderLabel": "Name des Karteninhabers",
+      "customize.cardholder.top": "Oben",
+      "customize.cardholder.bottom": "Unten",
+      "customize.cardholder.hidden": "Ausgeblendet",
+      "customize.payButtonLabel": "Bezahl-Button",
+      "customize.payButton.show": "Anzeigen",
+      "customize.payButton.hide": "Ausblenden",
+      "customize.layoutLabel": "Einbindungs-Layout",
+      "customize.layout.default": "Standard",
+      "customize.layout.custom": "Eigene Divs",
       "customize.layoutNote":
-        "Chaque moyen de paiement est maintenant un composant dans sa propre div — glissez les en-têtes dans l'aperçu pour les réorganiser. Les moyens de paiement qui n'existent que dans l'accordéon (comme Klarna) ne sont pas affichés.",
+        "Jede Zahlungsmethode ist jetzt eine eigene Komponente in einem eigenen Div – ziehen Sie die Kopfzeilen in der Vorschau, um sie neu anzuordnen. Methoden, die nur im Akkordeon existieren (wie Klarna), werden nicht angezeigt.",
 
       /* ---- A smarter way to pay ---- */
-      "smarter.title": "Une façon plus intelligente de payer",
+      "smarter.title": "Intelligenter bezahlen",
       "smarter.lede":
-        "Remember Me permet aux acheteurs d'enregistrer leur carte une seule fois, puis de payer en quelques secondes sur tout le réseau Checkout.com — y compris lors de leur premier achat chez vous.",
-      "smarter.stat1.value": "Jusqu'à 7 pts",
-      "smarter.stat1.label":
-        "Taux d'acceptation supérieur pour les acheteurs récurrents",
-      "smarter.stat2.value": "9 sur 10",
+        "Mit Remember Me speichern Käufer ihre Kartendaten einmal und bezahlen danach in Sekunden im gesamten Checkout.com-Netzwerk – auch beim allerersten Einkauf bei Ihnen.",
+      "smarter.stat1.value": "Bis zu 7 Pp.",
+      "smarter.stat1.label": "Höhere Akzeptanzrate bei wiederkehrenden Käufern",
+      "smarter.stat2.value": "9 von 10",
       "smarter.stat2.label":
-        "Des utilisateurs de Remember Me le réutilisent dès qu'ils le retrouvent",
-      "smarter.comingSoon": "Bientôt disponible",
-      "smarter.soon1":
-        "Authentification biométrique pour un checkout récurrent encore plus rapide",
-      "smarter.soon2":
-        "Intégration Click to Pay. Les acheteurs accèdent à des cartes prêtes à l'emploi dès leur première visite",
-      "smarter.enableLabel": "Activer Remember Me",
-      "smarter.mode.checkbox": "Case à cocher",
-      "smarter.mode.embedded": "Intégré",
-      "smarter.journeyLabel": "Choisissez un parcours",
-      "smarter.journey.new": "Nouveau client",
-      "smarter.journey.returning": "Client récurrent",
+        "Remember-Me-Nutzer bezahlen damit, sobald sie es wieder sehen",
+      "smarter.enableLabel": "Remember Me aktivieren",
+      "smarter.mode.checkbox": "Checkbox",
+      "smarter.mode.embedded": "Eingebettet",
+      "smarter.journeyLabel": "Customer Journey wählen",
+      "smarter.journey.new": "Neukunde",
+      "smarter.journey.returning": "Wiederkehrender Kunde",
 
       /* ---- Simplify compliance ---- */
-      "compliance.title": "Simplifiez la conformité",
+      "compliance.title": "Compliance vereinfachen",
       "compliance.lede":
-        "Respectez les standards de certification sans la charge associée. Flow capture et tokenise les données de carte dans des composants gérés par Checkout.com, garde le 3DS et les outils anti-fraude activés par défaut, et aide à réduire votre périmètre PCI — sans intégration supplémentaire.",
+        "Erfüllen Sie Zertifizierungsstandards ohne zusätzlichen Aufwand. Flow erfasst und tokenisiert Kartendaten in von Checkout.com verwalteten Komponenten, hält 3DS und Betrugsprävention standardmäßig aktiv und hilft, Ihren PCI-Umfang zu reduzieren – ohne zusätzliche Integration.",
       "compliance.check1":
-        "Conforme PCI DSS par conception — réduisez votre périmètre vers le SAQ A",
-      "compliance.check2": "3D Secure et validation de carte prêts à l'emploi",
-      "compliance.check3":
-        "L'empreinte d'appareil détecte et prévient la fraude",
-      "compliance.badge.pci.alt": "Conforme PCI DSS",
-      "compliance.badge.encrypted": "Paiement chiffré",
+        "PCI DSS by Design – reduzieren Sie Ihren Umfang in Richtung SAQ A",
+      "compliance.check2": "3D Secure und Kartenvalidierung sofort einsatzbereit",
+      "compliance.check3": "Device Fingerprinting erkennt und verhindert Betrug",
+      "compliance.badge.pci.alt": "PCI-DSS-konform",
+      "compliance.badge.encrypted": "Verschlüsselte Zahlung",
+
+      /* ---- Porsche scene (preview panel) ---- */
+      "porsche.menu": "Menü",
+      "porsche.eyebrow": "Online-Reservierung",
+      "porsche.sub":
+        "Reservieren Sie Ihren Porsche ganz entspannt. Eine Reservierungsanzahlung sichert Ihre Konfiguration bei Ihrem Porsche Zentrum.",
+      "porsche.model.macan": "Macan Elektro",
+
+      /* ---- Preview panel: own pay button + Remember Me walkthrough ---- */
+      "pay.now": "Jetzt bezahlen",
+      "pay.note1": "Ihr eigener Button –",
+      "pay.note2": "dann",
+      "rmHint.title": "Remember Me in Aktion",
+      "rmHint.click": "Klicken Sie auf",
+      "rmHint.enter": "Geben Sie",
+      "rmHint.enterEnd": "ein, um auf gespeicherte Karten zuzugreifen",
+      "rmHint.noteTitle": "Hinweis:",
+      "rmHint.restart": "Um die Demo neu zu starten, klicken Sie einfach auf",
 
       /* ---- Misc ---- */
-      "aria.toggleMenu": "Afficher/masquer le menu",
-      "aria.selectCountry": "Sélectionner un pays",
-      "aria.selectTheme": "Sélectionner un thème",
-      "country.pending": "%s — configuration de session bientôt disponible",
-      "lang.label": "Langue",
+      "aria.toggleMenu": "Menü ein-/ausblenden",
+      "aria.selectCountry": "Land auswählen",
+      "aria.selectTheme": "Theme auswählen",
+      "country.pending": "%s – Session-Konfiguration folgt in Kürze",
+      "lang.label": "Sprache",
     },
   };
 
@@ -176,7 +177,7 @@ const I18n = (function () {
       /* private browsing — the choice just won't persist */
     }
 
-    document.documentElement.lang = next === "fr" ? "fr" : "en";
+    document.documentElement.lang = next;
 
     document.querySelectorAll("[data-lang]").forEach((btn) => {
       const active = btn.dataset.lang === next;

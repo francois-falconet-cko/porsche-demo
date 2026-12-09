@@ -3,17 +3,25 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Checkout.com — Flow &amp; Remember Me</title>
+    <title>Checkout.com × Porsche — Flow &amp; Remember Me</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;700&family=Nunito:wght@400;500;700&family=Outfit:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="icon" href="./favicon.ico" sizes="32x32" />
     <link rel="stylesheet" href="./style.css" />
   </head>
 
   <body>
+    <!-- Full-page Porsche hero background (porsche.com style): crossfading
+         model photos, built by porsche-scene.js. -->
+    <div class="page-bg" aria-hidden="true">
+      <div class="porsche-slides" id="porscheSlides"></div>
+      <div class="porsche-shade"></div>
+    </div>
+
     <div id="successToast" class="toast success">
       <span>The payment was successful</span>
     </div>
@@ -25,6 +33,11 @@
     <div class="app">
       <aside class="sidebar" id="sidebar">
         <div class="sidebar-top">
+          <div class="cobrand" aria-label="Checkout.com × Porsche">
+            <span class="cobrand-cko">checkout.com</span>
+            <span class="cobrand-x" aria-hidden="true">×</span>
+            <img class="cobrand-porsche" src="./logos/porsche-wordmark.svg" alt="Porsche" />
+          </div>
           <button
             class="sidebar-toggle"
             id="sidebarToggle"
@@ -98,24 +111,6 @@
               </div>
 
               <div class="acc-block">
-                <p class="acc-label" data-i18n="boost.comingSoon">Coming soon</p>
-                <ul class="soon-list">
-                  <li>
-                    <span class="soon-when">Q3 2026</span>
-                    <span class="soon-what" data-i18n="boost.soon1">
-                      Merchants can control the sequence of payment methods.
-                    </span>
-                  </li>
-                  <li>
-                    <span class="soon-when">Q3 2026</span>
-                    <span class="soon-what" data-i18n="boost.soon2">
-                      Shoppers can scan their card to fill in details faster.
-                    </span>
-                  </li>
-                </ul>
-              </div>
-
-              <div class="acc-block">
                 <p class="acc-label" data-i18n="boost.tryLabel">
                   Try different payment scenarios
                 </p>
@@ -175,24 +170,6 @@
                     Languages to offer local payment methods from one integration
                   </span>
                 </div>
-              </div>
-
-              <div class="acc-block">
-                <p class="acc-label" data-i18n="global.comingSoon">
-                  More APMs coming soon
-                </p>
-                <ul class="soon-list">
-                  <li>
-                    <span class="soon-when">Q3 2026</span>
-                    <span class="soon-what">CashApp • Stablecoin • Samsung Pay</span>
-                  </li>
-                  <li>
-                    <span class="soon-when">Q4 2026</span>
-                    <span class="soon-what" data-i18n="global.soon2">
-                      Open banking (Pay by bank) • Blik recurring
-                    </span>
-                  </li>
-                </ul>
               </div>
 
               <div class="acc-block">
@@ -256,20 +233,8 @@
               </div>
 
               <div class="acc-block">
-                <p class="acc-label" data-i18n="brand.comingSoon">Coming soon</p>
-                <ul class="soon-list">
-                  <li>
-                    <span class="soon-when">Q3 2026</span>
-                    <span class="soon-what" data-i18n="brand.soon1">
-                      More customization options
-                    </span>
-                  </li>
-                </ul>
-              </div>
-
-              <div class="acc-block">
                 <p class="acc-label" data-i18n="brand.samplesLabel">
-                  Interact with a few theme samples
+                  Porsche theme
                 </p>
 
                 <div
@@ -470,25 +435,6 @@
                 </ul>
               </div>
 
-              <div class="acc-block">
-                <p class="acc-label" data-i18n="smarter.comingSoon">Coming soon</p>
-                <ul class="soon-list">
-                  <li>
-                    <span class="soon-when">Q4 2026</span>
-                    <span class="soon-what" data-i18n="smarter.soon1">
-                      Biometric authentication for an even faster returning checkout
-                    </span>
-                  </li>
-                  <li>
-                    <span class="soon-when">Q4 2026</span>
-                    <span class="soon-what" data-i18n="smarter.soon2">
-                      Click to Pay integration. Shoppers can access ready-to-use card
-                      details from their first visit
-                    </span>
-                  </li>
-                </ul>
-              </div>
-
               <div class="acc-block acc-controls-row">
                 <div class="acc-control">
                   <p class="acc-label" data-i18n="smarter.enableLabel">
@@ -642,20 +588,15 @@
         </div>
       </aside>
 
-      <main class="stage" id="stage" data-preview="desktop" data-section="boost">
-        <!-- Porsche brand scene: only shown while the Porsche theme is
-             selected on the "Brand it your way" slide (data-brand-scene). -->
+      <main class="stage" id="stage" data-preview="desktop" data-section="boost" data-brand-scene="porsche">
+        <!-- Porsche brand scene: shown on every slide (data-brand-scene). -->
         <div class="brand-scene brand-scene--porsche" aria-hidden="true">
-          <!-- Slides are built by porsche-scene.js -->
-          <div class="porsche-slides" id="porscheSlides"></div>
-          <div class="porsche-shade"></div>
-
           <header class="porsche-header">
             <span class="porsche-menu">
               <svg viewBox="0 0 24 24" fill="none">
                 <path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.5" />
               </svg>
-              Menu
+              <span data-i18n="porsche.menu">Menu</span>
             </span>
 
             <img class="porsche-wordmark" src="./logos/porsche-wordmark.svg" alt="" />
@@ -737,14 +678,14 @@
         </div>
 
         <div class="stage-viewport">
-          <!-- Porsche brand scene copy: top right, level with the top of
+          <!-- Porsche brand scene copy (translated via i18n.js): top right, level with the top of
                Flow. Hidden unless the Porsche scene is active. -->
           <div class="porsche-hero">
-            <p class="porsche-eyebrow">Réservation en ligne</p>
+            <p class="porsche-eyebrow" data-i18n="porsche.eyebrow">Online reservation</p>
             <h3 class="porsche-title" id="porscheModel">911 Targa 4 GTS</h3>
-            <p class="porsche-sub">
-              Réservez votre Porsche en toute sérénité. Un acompte de réservation
-              sécurise votre configuration auprès de votre Centre Porsche.
+            <p class="porsche-sub" data-i18n="porsche.sub">
+              Reserve your Porsche with complete peace of mind. A reservation deposit
+              secures your configuration with your Porsche Centre.
             </p>
             <div class="porsche-progress" id="porscheProgress" aria-hidden="true"></div>
           </div>
@@ -773,10 +714,12 @@
                    button, driving component.submit() -->
               <div class="custom-pay" id="customPayRow" hidden>
                 <button class="custom-pay-btn" type="button" id="customPayButton" disabled>
-                  Pay now
+                  <span data-i18n="pay.now">Pay now</span>
                 </button>
                 <p class="custom-pay-note">
-                  Your own button — <code>showPayButton: false</code> then
+                  <span data-i18n="pay.note1">Your own button —</span>
+                  <code>showPayButton: false</code>
+                  <span data-i18n="pay.note2">then</span>
                   <code>component.submit()</code>
                 </p>
               </div>
@@ -787,16 +730,23 @@
 
             <!-- Returning-shopper walkthrough; shown by app.js -->
             <aside class="rm-hint" id="rmHint" hidden>
-              <p class="rm-hint-title">See Remember Me in action</p>
+              <!-- Button names stay in English: they are Flow's own labels. -->
+              <p class="rm-hint-title" data-i18n="rmHint.title">See Remember Me in action</p>
               <ol class="rm-hint-steps">
-                <li>Click &ldquo;<strong>Send code via SMS</strong>&rdquo;</li>
                 <li>
-                  Enter <code>000000</code> to access saved cards
+                  <span data-i18n="rmHint.click">Click</span>
+                  &ldquo;<strong>Send code via SMS</strong>&rdquo;
+                </li>
+                <li>
+                  <span data-i18n="rmHint.enter">Enter</span>
+                  <code>000000</code>
+                  <span data-i18n="rmHint.enterEnd">to access saved cards</span>
                 </li>
               </ol>
-              <p class="rm-hint-title">Note:</p>
+              <p class="rm-hint-title" data-i18n="rmHint.noteTitle">Note:</p>
               <p class="rm-hint-note">
-                To restart the demo, simply click &ldquo;<strong>Logout</strong>&rdquo;
+                <span data-i18n="rmHint.restart">To restart the demo, simply click</span>
+                &ldquo;<strong>Logout</strong>&rdquo;
               </p>
             </aside>
           </div>
@@ -826,19 +776,19 @@
       <button
         class="lang-btn"
         type="button"
-        data-lang="fr"
+        data-lang="de"
         aria-pressed="false"
-        title="Français"
+        title="Deutsch"
       >
         <img
           class="lang-flag"
-          src="https://flagcdn.com/w40/fr.png"
-          srcset="https://flagcdn.com/w80/fr.png 2x"
+          src="https://flagcdn.com/w40/de.png"
+          srcset="https://flagcdn.com/w80/de.png 2x"
           alt=""
           width="22"
           height="16"
         />
-        <span>FR</span>
+        <span>DE</span>
       </button>
     </div>
 

@@ -5,7 +5,7 @@ Demo Checkout.com **Flow** pour Thrive Newport Beach.
 L’application montre :
 
 - **Boost Performance and Conversion** — simulation multi-pays (flags) avec création de Payment Sessions adaptées (currency, `processing_channel_id`, billing, locale, etc.)
-- **Brand It Your Way** — bascule entre marchands fictifs (GO Deliver, TravelMe, Pagoda, Solar, Pureglow Lab, A7 Entertainment, WALLE) avec un résumé de commande dynamique à droite ; Flow reste à gauche
+- **Brand It Your Way** — thème Porsche + contrôles de personnalisation Flow en direct. Toute la démo est brandée Porsche (scène porsche.com et apparence Flow sur chaque slide, sidebar Porsche Design System)
 
 ## Architecture
 

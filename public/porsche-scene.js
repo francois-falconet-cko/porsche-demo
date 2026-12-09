@@ -14,7 +14,7 @@ window.PorscheScene = (() => {
     { img: "brands/porsche/911-targa-4-gts.jpg", model: "911 Targa 4 GTS", pos: "60% center" },
     { img: "brands/porsche/911.jpg", model: "911 Cabriolet", pos: "55% center" },
     { img: "brands/porsche/718.jpg", model: "718 Spyder RS", pos: "60% center" },
-    { img: "brands/porsche/macan.jpg", model: "Macan Électrique", pos: "60% center" },
+    { img: "brands/porsche/macan.jpg", model: "Macan Electric", key: "porsche.model.macan", pos: "60% center" },
     { img: "brands/porsche/cayenne.jpg", model: "Cayenne", pos: "60% center" },
   ];
 
@@ -37,9 +37,14 @@ window.PorscheScene = (() => {
       title.classList.remove("is-swapping");
       // Restart the fade-in on every slide change.
       void title.offsetWidth;
-      title.textContent = SLIDES[index].model;
+      title.textContent = modelName(SLIDES[index]);
       title.classList.add("is-swapping");
     }
+  }
+
+  /** Model names follow the language switcher (English in SLIDES). */
+  function modelName(slide) {
+    return slide.key && window.I18n ? I18n.t(slide.key, slide.model) : slide.model;
   }
 
   function start() {
@@ -86,6 +91,12 @@ window.PorscheScene = (() => {
         stop();
       }
     };
+
+    // Re-label the current slide when the language changes.
+    window.I18n?.onChange(() => {
+      const title = document.getElementById("porscheModel");
+      if (title) title.textContent = modelName(SLIDES[index]);
+    });
 
     new MutationObserver(sync).observe(stage, {
       attributes: true,
