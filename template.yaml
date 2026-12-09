@@ -1,6 +1,6 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Transform: AWS::Serverless-2016-10-31
-Description: Flow Thrive demo API — Lambda + HTTP API for Amplify frontend
+Description: Porsche Flow demo API — Lambda + HTTP API for Amplify frontend
 
 Parameters:
   CheckoutPublicKey:
@@ -46,7 +46,7 @@ Resources:
   FlowApiFunction:
     Type: AWS::Serverless::Function
     Properties:
-      FunctionName: flow-rm-thrive-api
+      FunctionName: porsche-demo-api
       CodeUri: .
       Handler: lambda/handler.handler
       Description: Checkout Flow payment-session API for Amplify demo
