@@ -21,11 +21,11 @@ Parameters:
     Description: Porsche sandbox secret key (sk_sbox_...) for the US and DE flags
   AppBaseUrl:
     Type: String
-    Default: https://flow-rm.cko.solutions
+    Default: https://porsche-rfp.cko.solutions
     Description: Amplify frontend URL (success_url / failure_url)
   CorsOrigins:
     Type: String
-    Default: https://flow-rm.cko.solutions,https://main.d3kx3uukn3tmkj.amplifyapp.com
+    Default: https://porsche-rfp.cko.solutions,https://main.d3gpeeaa6t4r36.amplifyapp.com
     Description: Comma-separated allowed browser origins
 
 Globals:
