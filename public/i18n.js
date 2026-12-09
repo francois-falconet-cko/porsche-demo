@@ -9,8 +9,13 @@
  * The language choice is remembered in localStorage so a reload keeps it.
  */
 const I18n = (function () {
+  // English is the copy in the markup (the fallback); German is what the
+  // Porsche demo opens in until someone picks another language.
   const DEFAULT_LANG = "en";
-  const STORAGE_KEY = "flowDemoLang";
+  const INITIAL_LANG = "de";
+  // New key for the Porsche demo, so an "en" saved by the original demo on
+  // the same browser does not override the German default.
+  const STORAGE_KEY = "porscheDemoLang";
 
   const STRINGS = {
     de: {
@@ -201,7 +206,7 @@ const I18n = (function () {
     } catch (err) {
       /* ignore */
     }
-    return DEFAULT_LANG;
+    return INITIAL_LANG;
   }
 
   function init() {

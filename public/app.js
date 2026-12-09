@@ -15,7 +15,7 @@ const SECTIONS = {
   global: { preview: "toggle" },
   brand: { preview: "toggle", brandThemes: true },
   smarter: { preview: "toggle", rememberMe: true },
-  compliance: { preview: "toggle", country: "us" },
+  compliance: { preview: "toggle", country: "de" },
 };
 
 const PREVIEW_SLOTS = {
@@ -48,7 +48,9 @@ const RM_JOURNEYS = {
 };
 
 function rmSessionConfig(mode, journey) {
-  const us = CountryConfig.getDefault();
+  // Always the US market (not the default one): the Remember Me processing
+  // channels are set up for USD on the default Checkout account.
+  const us = CountryConfig.getByCode("us");
   return {
     ...us,
     code: `${RM_VARIANTS[mode]}-${RM_JOURNEYS[journey]}`,
@@ -168,7 +170,7 @@ function setSection(sectionKey, { initial = false } = {}) {
 
   if (!initial) {
     if (isBrand) {
-      // Brand demos always start from the US payment-session baseline,
+      // Brand demos always start from the default market's session (Germany),
       // then remount Flow with the selected brand appearance.
       const brand = activeMerchantBrand || BrandConfig.getDefault();
       selectCountry(CountryConfig.getDefault());
@@ -189,7 +191,7 @@ function setSection(sectionKey, { initial = false } = {}) {
         selectCountry(selectedCountry || CountryConfig.getDefault());
       }
 
-      // Sections can pin the market they demo with (e.g. compliance → US).
+      // Sections can pin the market they demo with (e.g. compliance → DE).
       const pinned = SECTIONS[sectionKey].country;
       if (pinned) {
         selectCountry(
@@ -532,7 +534,7 @@ async function boot() {
   // Last, so the JS-rendered menu copy above is translated on the first pass.
   I18n.init();
 
-  // Boost Performance + Desktop + United States is the default demo state.
+  // Boost Performance + Desktop + Germany is the default demo state.
   // ?section= and ?preview= let a stage demo open on a given slide.
   const params = new URLSearchParams(window.location.search);
   const startSection = SECTIONS[params.get("section")]
@@ -548,7 +550,7 @@ async function boot() {
   if (stage) stage.dataset.preview = previewMode;
   updatePreviewButtons();
 
-  // Create the US session first: the section handlers below decide how to
+  // Create the default-market session first: the section handlers below decide how to
   // refresh Flow from the country that is already active.
   const defaultCountry = CountryConfig.getDefault();
   selectedCountry = defaultCountry;

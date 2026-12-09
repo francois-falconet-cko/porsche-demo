@@ -8,7 +8,7 @@ window.BrandConfig = (() => {
   const BRANDS = [
     {
       /**
-       * Porsche — porsche.com/france. Dark Porsche Design System palette
+       * Porsche — porsche.com. Dark Porsche Design System palette
        * (#0E0E12 base, #212225 surface, #FBFCFF contrast-high) with white
        * primary CTAs and tight 4px radii.
        *
@@ -23,7 +23,7 @@ window.BrandConfig = (() => {
       icon: { letter: "P", bg: "#0E0E12", color: "#FBFCFF", border: "#FBFCFF" },
       scene: "porsche",
       flowOptions: {
-        locale: "fr-FR",
+        locale: "de",
         componentOptions: {
           card: {
             displayCardholderName: "top",

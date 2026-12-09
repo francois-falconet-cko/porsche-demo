@@ -17,12 +17,12 @@ window.CountryConfig = (() => {
    */
   const COUNTRIES = [
     {
-      code: "us",
-      short: "US",
-      name: "United States",
-      currency: "USD",
-      sessionKey: "us",
-      flowOptions: { locale: "en-US" },
+      code: "de",
+      short: "DE",
+      name: "Germany",
+      currency: "EUR",
+      sessionKey: "de",
+      flowOptions: { locale: "de" },
     },
     {
       code: "gb",
@@ -49,12 +49,12 @@ window.CountryConfig = (() => {
       flowOptions: { locale: "nl" },
     },
     {
-      code: "de",
-      short: "DE",
-      name: "Germany",
-      currency: "EUR",
-      sessionKey: "de",
-      flowOptions: { locale: "de" },
+      code: "us",
+      short: "US",
+      name: "United States",
+      currency: "USD",
+      sessionKey: "us",
+      flowOptions: { locale: "en-US" },
     },
     {
       code: "ae",
@@ -186,7 +186,8 @@ window.CountryConfig = (() => {
     },
   ];
 
-  const DEFAULT_COUNTRY_CODE = "us";
+  // Germany is the default market for the Porsche demo.
+  const DEFAULT_COUNTRY_CODE = "de";
 
   function getAll() {
     return COUNTRIES.slice();
